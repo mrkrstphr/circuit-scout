@@ -14,20 +14,32 @@ Results:
 
 ```text
 Godot project import: passed
-Sector 01–30: SOLVED
-RULES: 4110 checks, 0 failures
-NATIVE UI: 636 checks, 0 failures
+Sector 01–36: SOLVED
+RULES: 4972 checks, 0 failures
+NATIVE UI: 658 checks, 0 failures
 All requested checks passed.
 ```
 
-The campaign solver found routes for all thirty sectors. Rendered integration
+The campaign solver found routes for all thirty-six sectors. Rendered integration
 tests replayed them through the main game's movement handler and observed
-all thirty victory sheets. Legacy ten-sector saves migrate to the matching
-sectors of the expanded campaign.
+all thirty-six victory sheets. Legacy ten-sector saves migrate to the matching
+sectors of the expanded campaign. Completed thirty-sector saves unlock the relay
+chapter without replaying the old finale.
+
+Relay rules checks cover both independent banks, normal/inverse gates, blocked
+movement, persistent switches, forced entry, grouped undo, restart, crates,
+and sentry gate traversal. Exhaustive searches with activation caps prove
+sector 35 requires at least five A toggles and three B toggles, and sector 36
+requires at least three A toggles and two B toggles. An initial summit layout
+allowed an unintended two-A-toggle shortcut; that link was removed and the
+same capped-search checks now pass.
 
 Browser build: in headless Chrome at Pixel 7 size, sector 1 was completed
 with touch input on the D-pad; the save reached IndexedDB and the home screen
-showed 01 / 30 restored after a page reload.
+showed 01 / 30 restored after a page reload. After the relay update, a saved
+thirty-sector finale loaded straight into sector 31, which was completed with
+touch swipes. Its A switch and undo were checked through touch input, and the
+new score survived a page reload.
 
 Other tested behavior includes touch swipes, touch D-pad taps, held/released
 directions, keyboard input after clicking buttons, pause, hints, restart

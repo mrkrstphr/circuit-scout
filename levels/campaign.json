@@ -538,5 +538,113 @@
       "#.M..*!!!E#",
       "###########"
     ]
+  },
+  {
+    "name": "Change of state",
+    "area": "THE RELAY LABYRINTH",
+    "hint": "Both banks start OFF. Step on the purple A switch to toggle A. A+ gates need ON; A- gates need OFF. Collect a wing, return to the switch, then change which wing is open.",
+    "map": [
+      "###########",
+      "#@...#....#",
+      "#....X..*.#",
+      "#....#....#",
+      "#....######",
+      "#..a.######",
+      "#....######",
+      "#....#....#",
+      "#E...x..*.#",
+      "#....#....#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Return to sender",
+    "area": "THE RELAY LABYRINTH",
+    "hint": "All A switches control the same bank. Open A+ to enter the middle room, then use its switch to open A-. On the return trip, change A again so you can get home.",
+    "map": [
+      "###########",
+      "#E..#..#..#",
+      "#...X..#.*#",
+      "#...#.a#..#",
+      "#...#..#..#",
+      "#...#..#..#",
+      "#...#..#..#",
+      "#.a.#..x..#",
+      "#@..#..#..#",
+      "#...#*.#..#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Independent lines",
+    "area": "THE RELAY LABYRINTH",
+    "hint": "Cyan B switches control only B gates. A stays exactly as you left it. Open A, find the B switch, and open the next wing. Read both bank states in your pack.",
+    "map": [
+      "###########",
+      "#@..#..#.*#",
+      "#...X..#..#",
+      "#...#..#..#",
+      "#.a.#..#..#",
+      "#...#s.#..#",
+      "#...#..#..#",
+      "#...#*.Y..#",
+      "#E..#..#..#",
+      "#...#..#..#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Remote control",
+    "area": "THE RELAY LABYRINTH",
+    "hint": "The route curls clockwise through A+, B+, then A-. Leave B on while working A from the far switch room. After the last chip, retrace the route and restore A+ to reach home.",
+    "map": [
+      "###########",
+      "#E...#...*#",
+      "#@...X....#",
+      "#.a..#..s.#",
+      "#....#....#",
+      "########Y##",
+      "#*...#....#",
+      "#....#..a.#",
+      "#....x....#",
+      "#....#*...#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Relay marathon",
+    "area": "THE RELAY LABYRINTH",
+    "hint": "Five gates, two banks, one long return trip. Work around the six rooms clockwise, then bring the signal back. Each switch room changes a different part of the route. Remember which gates must reopen behind you.",
+    "map": [
+      "###########",
+      "#E.#...#.*#",
+      "#..X...Y..#",
+      "#@.#.*.#..#",
+      "#a.#.s.#.a#",
+      "########x##",
+      "#*.#a..#..#",
+      "#..#...#.s#",
+      "#..X...y..#",
+      "#*.#.*.#*.#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Switchboard summit",
+    "area": "THE RELAY LABYRINTH",
+    "hint": "The red key opens a return shortcut, but don't leave chips behind in the relay rooms. The key is beyond B- and another A+ gate, so the two banks need different settings along the way. The portal also needs B OFF.",
+    "map": [
+      "###########",
+      "##E#*..#.*#",
+      "#@y#...Y..#",
+      "#..X...#..#",
+      "#a.#.s.#.a#",
+      "##R#####x##",
+      "#*.#a..#..#",
+      "#..#...#.s#",
+      "#..X...y..#",
+      "#r.#.*.#*.#",
+      "###########"
+    ]
   }
 ]

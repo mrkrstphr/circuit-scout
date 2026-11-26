@@ -4,6 +4,8 @@ extends RefCounted
 
 const DIRECTIONS = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 const BELTS = {">": Vector2i.RIGHT, "<": Vector2i.LEFT, "^": Vector2i.UP, "v": Vector2i.DOWN}
+const SWITCHES = {"a": "A", "s": "B"}
+const GATES = {"X": ["A", true], "x": ["A", false], "Y": ["B", true], "y": ["B", false]}
 var state: Dictionary
 var history: Array[Dictionary] = []
 var width: int
@@ -16,6 +18,7 @@ func load_level(level: Dictionary) -> void:
 	state = {
 		"tiles": [], "player": Vector2i.ZERO, "crates": [], "enemies": [],
 		"keys": {"r": 0, "b": 0, "g": 0}, "boots": [],
+		"switches": {"A": false, "B": false},
 		"remaining": 0, "moves": 0, "status": "playing",
 		"forced": Vector2i.ZERO, "message": "", "facing": Vector2i.DOWN
 	}
@@ -47,6 +50,9 @@ func tile_at(pos: Vector2i) -> String:
 func set_tile(pos: Vector2i, tile: String) -> void:
 	state.tiles[pos.y * width + pos.x] = tile
 
+func gate_open(tile: String) -> bool:
+	return GATES.has(tile) and state.switches[GATES[tile][0]] == GATES[tile][1]
+
 func step(direction: Vector2i, automatic: bool = false, remember: bool = true) -> bool:
 	if state.status != "playing" or not DIRECTIONS.has(direction):
 		return false
@@ -59,6 +65,10 @@ func step(direction: Vector2i, automatic: bool = false, remember: bool = true) -
 	var target: Vector2i = state.player + direction
 	var tile = tile_at(target)
 	state.message = ""
+	if GATES.has(tile) and not gate_open(tile):
+		var gate: Array = GATES[tile]
+		state.message = "Gate %s%s needs bank %s %s." % [gate[0], "+" if gate[1] else "-", gate[0], "ON" if gate[1] else "OFF"]
+		return _blocked(automatic)
 	if tile == "#" or (tile in ["R", "B", "G"] and state.keys[tile.to_lower()] == 0):
 		return _blocked(automatic)
 	if tile == "E" and state.remaining > 0:
@@ -84,6 +94,10 @@ func step(direction: Vector2i, automatic: bool = false, remember: bool = true) -
 	state.moves += 1
 	state.forced = Vector2i.ZERO
 	match tile:
+		"a", "s":
+			var bank: String = SWITCHES[tile]
+			state.switches[bank] = not state.switches[bank]
+			state.message = "Bank %s %s. %s+ gates %s; %s- gates %s." % [bank, "ON" if state.switches[bank] else "OFF", bank, "open" if state.switches[bank] else "closed", bank, "closed" if state.switches[bank] else "open"]
 		"*":
 			set_tile(target, ".")
 			state.remaining -= 1
@@ -141,7 +155,8 @@ func _move_enemies() -> void:
 			_die("A sentry caught you. Watch its patrol, then try again.")
 
 func _enemy_can_enter(pos: Vector2i) -> bool:
-	return tile_at(pos) in [".", "*", "i", ">", "<", "^", "v"] and pos not in state.crates and not _enemy_at(pos)
+	var tile = tile_at(pos)
+	return (tile in [".", "*", "i", ">", "<", "^", "v"] or gate_open(tile)) and pos not in state.crates and not _enemy_at(pos)
 
 func _die(message: String) -> void:
 	state.status = "dead"

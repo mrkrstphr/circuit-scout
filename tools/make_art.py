@@ -4,7 +4,8 @@ from pathlib import Path
 NAMES = ["floor", "wall", "circuit", "exit", "crate", "water", "ice", "fire",
          "right", "left", "up", "down", "red_key", "blue_key", "green_key",
          "red_door", "blue_door", "green_door", "water_boots", "fire_boots",
-         "player", "sentry"]
+         "player", "sentry", "switch_a_off", "switch_a_on", "switch_b_off", "switch_b_on",
+         "gate_a_closed", "gate_a_open", "gate_b_closed", "gate_b_open"]
 parts = []
 index = 0
 
@@ -24,7 +25,24 @@ def floor():
 for index, name in enumerate(NAMES):
     if name not in ("player", "sentry", "crate"):
         floor()
-    if name == "wall":
+    if name.startswith("switch_"):
+        color = "#c1a0ff" if "_a_" in name else "#6edbe6"
+        rect(1, 1, 14, 14, "#182937")
+        rect(2, 2, 12, 12, color)
+        rect(3, 3, 10, 10, "#39485c")
+        rect(3, 12 if name.endswith("_off") else 2, 10, 2, color)
+    elif name.startswith("gate_"):
+        color = "#c1a0ff" if "_a_" in name else "#6edbe6"
+        rect(0, 0, 2, 16, color)
+        rect(14, 0, 2, 16, color)
+        if name.endswith("_closed"):
+            rect(2, 2, 12, 12, "#182937")
+            for x in [3, 7, 11]:
+                rect(x, 2, 2, 12, color)
+        else:
+            rect(2, 0, 12, 2, color)
+            rect(2, 14, 12, 2, color)
+    elif name == "wall":
         rect(0, 0, 16, 16, "#142333")
         for x, y, w in [(0, 0, 10), (11, 0, 5), (0, 8, 4), (5, 8, 11)]:
             rect(x, y, w, 7, "#506375")

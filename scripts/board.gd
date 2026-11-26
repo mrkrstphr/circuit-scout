@@ -52,7 +52,16 @@ func _draw() -> void:
 		for x in puzzle.width:
 			var tile = puzzle.tile_at(Vector2i(x, y))
 			var pos = origin + Vector2(x, y) * tile_size
-			draw_tile(tile, pos)
+			if puzzle.SWITCHES.has(tile) or puzzle.GATES.has(tile):
+				var is_switch: bool = puzzle.SWITCHES.has(tile)
+				var bank: String = puzzle.SWITCHES[tile] if is_switch else puzzle.GATES[tile][0]
+				var active: bool = puzzle.state.switches[bank] if is_switch else puzzle.gate_open(tile)
+				var index = (22 if is_switch else 26) + (2 if bank == "B" else 0) + (1 if active else 0)
+				draw_texture_rect_region(ATLAS, Rect2(pos, Vector2.ONE * tile_size), Rect2(index * 16, 0, 16, 16))
+				var text = bank if is_switch else bank + ("+" if puzzle.GATES[tile][1] else "-")
+				draw_string(ThemeDB.fallback_font, pos + Vector2(tile_size * 0.12, tile_size * 0.68), text, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(9, int(tile_size * 0.40)), Color.WHITE)
+			else:
+				draw_tile(tile, pos)
 			if tile == "E" and puzzle.state.remaining > 0:
 				draw_rect(Rect2(pos, Vector2.ONE * tile_size), Color(0.03, 0.08, 0.12, 0.48))
 			if tile in ["R", "B", "G"]:

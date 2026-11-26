@@ -28,11 +28,12 @@ godot --path /absolute/path/to/circuit-scout
 
 ## What's included
 
-- Thirty hand-built, solvable sectors across five themed areas.
+- Thirty-six hand-built, solvable sectors across six themed areas.
 - Collect every circuit, then find the exit portal.
 - Three colors of single-use keys and matching labeled doors.
 - Pushable crates that turn water into bridges.
 - Water boots, heat boots, ice, turning conveyors, and turn-based patrolling sentries.
+- Two independent switch banks with normal/inverse gates and return-trip puzzles.
 - One-tile swipes and a large tap/hold D-pad. No precision tile tapping required.
 - Undo, restart confirmation, pause, level hints, a field guide, and a level picker.
 - Local progression, best step counts, sound settings, and reduced motion.
@@ -42,7 +43,7 @@ godot --path /absolute/path/to/circuit-scout
 
 This is a polished starter campaign, not a feature-complete recreation of Chip's
 Challenge. It deliberately omits its proprietary art, characters, and levels,
-as well as advanced mechanics such as teleporters, cloning machines, and switches.
+as well as advanced mechanics such as teleporters and cloning machines.
 
 ## Campaign progression
 
@@ -60,6 +61,15 @@ sectors revisit familiar tools in combinations rather than adding new rules.
 | 21–23 | Heat boots, repeat crossings, matching both boots to hazards |
 | 24–26 | Sentry timing, passing places, delivering crates near patrols |
 | 27–30 | Combined expeditions, three-color locks, equipment chains, final patrol |
+| 31–32 | Bank A, normal/inverse gates, remote switches, reopening a return route |
+| 33–34 | Independent bank B, coordinating both banks across multiple rooms |
+| 35–36 | Six-room relay marathon, repeated bank changes, key-operated return shortcut |
+
+The relay chapter starts gently, then requires repeated trips between switch
+rooms. Sector 35 needs at least five A toggles and three B toggles; sector 36
+needs at least three A toggles and two B toggles. Exhaustive capped searches
+guard those requirements, not just solvability. A completed 30-sector save
+automatically unlocks sector 31, retaining all scores and settings.
 
 The original ten maps remain in the campaign. Existing saves automatically
 move scores and the current sector to their new positions, retaining settings
@@ -121,8 +131,8 @@ python3 tools/check.py --godot /absolute/path/to/godot
 ```
 
 - Rules tests assert keys, doors, hazards, both kinds of boots, patrol collisions,
-  crates, ice, conveyors, and undo behavior.
-- A breadth-first search solves all thirty levels, writing routes to
+  crates, ice, conveyors, independent switch banks, inverse gates, and undo behavior.
+- A breadth-first search solves all thirty-six levels, writing routes to
   `tests/solutions.json`. Those routes minimize manual actions, not necessarily
   the displayed tile-step score.
 - Rendered integration tests instantiate `main.tscn`, inject real mouse, key,
@@ -145,7 +155,7 @@ main.tscn                Main scene
 scripts/puzzle.gd        Pure deterministic rules and undo snapshots
 scripts/main.gd          UI, touch/keyboard input, audio, progression, settings
 scripts/board.gd         Nearest-filtered tile renderer and movement tween
-levels/campaign.json     Thirty original level maps and hints
+levels/campaign.json     Thirty-six original level maps and hints
 assets/                  Original CC0 art
 tools/make_art.py        Rebuild the tile atlas without dependencies
 tools/check.py           Import, rules, solver, and optional rendered UI checks
@@ -169,9 +179,17 @@ any map change.
 | `i` | Straight-line ice |
 | `> < ^ v` | Directional conveyors |
 | `M` | Horizontal patrolling sentry |
+| `a` / `s` | Bank A / B toggle switches (labeled A / B in game) |
+| `X` / `x` | Bank A gates, open when ON / OFF (labeled A+ / A-) |
+| `Y` / `y` | Bank B gates, open when ON / OFF (labeled B+ / B-) |
 
 Crates can move onto bare floor or water only. They cannot cover circuits,
-keys, doors, portals, ice, conveyors, equipment, or sentries.
+keys, doors, portals, ice, conveyors, equipment, switches, gates, or sentries.
+Both banks start OFF. Only entering a switch toggles its bank, including forced
+entry from ice or conveyors; stepping off does not. All switches for a bank
+control the same gates. Sentries cross open gates but cannot operate switches.
+Gate changes do not crush an occupying sentry; it may leave a closed gate.
+Undo restores bank state along with the rest of the board.
 
 ## Licensing
 

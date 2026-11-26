@@ -149,6 +149,18 @@ func _run() -> void:
 	await click("Reduced motion")
 	check(app.progress.reduced_motion and app.board.reduced_motion, "Reduced motion setting applies")
 	await click("Done")
+	app.start_level(30)
+	await frames()
+	for direction in [Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.RIGHT]:
+		app._move(direction)
+	await frames()
+	check(app.puzzle.state.switches.A and app.inventory_label.text.contains("A ON"), "Switch activates through game handler and updates HUD")
+	await click("Undo")
+	check(not app.puzzle.state.switches.A and app.inventory_label.text.contains("A OFF"), "Undo refreshes bank HUD")
+	await click("Restart")
+	await click("Restart sector")
+	check(not app.puzzle.state.switches.A, "Restart resets relay bank")
+	await screenshot("switches")
 	app.start_level(14)
 	await frames()
 	app.puzzle.state.player = Vector2i(3, 2)
@@ -220,8 +232,23 @@ func _run() -> void:
 	app.home()
 	await frames()
 	await click("Choose sector")
-	check(find_button(app, "30  Last transmission  /  %d steps" % expected_best["29"]) != null, "Level picker displays saved score")
+	check(find_button(app, "36  Switchboard summit  /  %d steps" % expected_best["35"]) != null, "Level picker displays saved score")
 	await screenshot("sectors")
+	# Completing the old finale unlocks the new chapter without replaying sector 30.
+	var old_best := {}
+	for i in 30:
+		old_best[str(i)] = expected_best[str(i)]
+	var expanded_file = FileAccess.open(save_path, FileAccess.WRITE)
+	expanded_file.store_string(JSON.stringify({"campaign_version": 2, "unlocked": 29, "current": 29, "best": old_best, "sound": false, "reduced_motion": true}))
+	expanded_file.close()
+	app.queue_free()
+	await frames()
+	app = MainScene.instantiate()
+	root.add_child(app)
+	await frames()
+	check(app.progress.best == old_best and app.progress.unlocked == 30 and app.progress.current == 30, "Completed thirty-sector save unlocks relay chapter and retains scores")
+	await click("Continue expedition  >")
+	check(app.level_index == 30, "Returning player continues into first relay sector")
 	# All old resume points and scores must keep their original level identity.
 	var legacy_map = [1, 3, 7, 11, 14, 17, 20, 23, 6, 26]
 	for unlocked in 10:

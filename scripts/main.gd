@@ -308,6 +308,9 @@ func _update_hud() -> void:
 		items.append("WATER BOOTS")
 	if "f" in puzzle.state.boots:
 		items.append("HEAT BOOTS")
+	for bank in ["A", "B"]:
+		if puzzle.SWITCHES.find_key(bank) in puzzle.state.tiles:
+			items.append("%s %s" % [bank, "ON" if puzzle.state.switches[bank] else "OFF"])
 	inventory_label.text = "PACK  /  " + ("empty" if items.is_empty() else "  ·  ".join(items))
 	status_label.text = puzzle.state.message if not puzzle.state.message.is_empty() else "Find every circuit, then enter the green portal."
 	undo_button.disabled = puzzle.history.is_empty()
@@ -550,6 +553,7 @@ func _guide() -> void:
 		["KEYS & CRATES", "R, B and G mark colored doors. Matching keys open one door each. Push crates into water to make permanent bridges. Crates cannot be pulled."],
 		["WATCH YOUR STEP", "Water and embers are dangerous without the matching boots. Ice slides in a straight line. Conveyors follow their arrows."],
 		["SENTRIES", "Pink sentries patrol horizontally and reverse at obstacles. They move one tile for every step you take, even on ice or conveyors. Moving into one is dangerous."],
+		["SWITCH BANKS", "Step onto an A or B switch to toggle that bank. Step off and back on to toggle again. Both start OFF. A+ / B+ gates open when their bank is ON; A- / B- gates open when it is OFF. Labels work without color. Switches stay put, and Undo restores both banks. Crates cannot cover switches or gates; sentries can cross open gates but never activate switches."],
 		["SECOND CHANCES", "Undo restores your last manual move, including a whole slide, keys, crates and patrols. Restart gives you a clean slate. Up to 200 moves are kept."],
 		["ON A KEYBOARD", "Arrow keys or WASD to move. Z to undo. R to restart. H for a hint. Escape to pause."],
 		["CREDITS & LICENSES", "Original game, levels and pixel art. Code: MIT. Art: CC0 1.0, free to reuse commercially. Godot Engine is available under the MIT license: https://godotengine.org/license (includes third-party notices). Not affiliated with Chip's Challenge or its creators."]
@@ -619,6 +623,11 @@ func _load_progress() -> void:
 	for key in ["sound", "reduced_motion"]:
 		if parsed.get(key) is bool:
 			progress[key] = parsed[key]
+	# A completed former finale should lead straight into the appended relay chapter.
+	if progress.unlocked == 29 and progress.best.has("29") and campaign.size() > 30:
+		progress.unlocked = 30
+		if progress.current == 29:
+			progress.current = 30
 
 func _migrate_progress(parsed: Dictionary) -> Dictionary:
 	if parsed.get("campaign_version", 1) != 1:
