@@ -1,5 +1,23 @@
 [
   {
+    "name": "Pocket circuit",
+    "area": "THE OVERGROWN TERMINAL",
+    "hint": "Collect the nearby circuit and return to the portal. Nothing moves until you do.",
+    "map": [
+      "###########",
+      "#@........#",
+      "#.........#",
+      "#....*....#",
+      "#.........#",
+      "#.........#",
+      "#.........#",
+      "#.........#",
+      "#E........#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
     "name": "First spark",
     "area": "THE OVERGROWN TERMINAL",
     "hint": "Collect the golden circuits, then step into the green portal. Swipe or use the direction pad.",
@@ -18,6 +36,24 @@
     ]
   },
   {
+    "name": "Branch office",
+    "area": "THE OVERGROWN TERMINAL",
+    "hint": "Visit both branches before returning to the central portal. Try planning a route with fewer repeated steps.",
+    "map": [
+      "###########",
+      "#*.......*#",
+      "#.###.###.#",
+      "#...#.#...#",
+      "###.#.#.###",
+      "#...@.....#",
+      "#.###.###.#",
+      "#...#.#...#",
+      "#.*.#E#.*.#",
+      "#...#.#...#",
+      "###########"
+    ]
+  },
+  {
     "name": "Lock & logic",
     "area": "THE OVERGROWN TERMINAL",
     "hint": "Pick up the red key to open the matching door. Keys are used once. Letters and shapes identify their colors.",
@@ -27,6 +63,60 @@
       "#.r.#..*..#",
       "#...R.....#",
       "#####.#####",
+      "#.........#",
+      "#.###.###.#",
+      "#.*.....#.#",
+      "#.#####.#E#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Red return",
+    "area": "THE OVERGROWN TERMINAL",
+    "hint": "Find the key in the side passage, then return to the red door. Once opened, a door stays open.",
+    "map": [
+      "###########",
+      "#@..#....E#",
+      "#...R..*..#",
+      "#...#.....#",
+      "##.########",
+      "#.......r.#",
+      "#.#######.#",
+      "#.*.......#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Blue detour",
+    "area": "THE OVERGROWN TERMINAL",
+    "hint": "Blue keys open blue doors, just as red keys open red doors. Collect the first circuit on your way to the key.",
+    "map": [
+      "###########",
+      "#@..#.....#",
+      "#.*.B..*..#",
+      "#...#.....#",
+      "##.######.#",
+      "#.......#.#",
+      "#.#####.#E#",
+      "#.....b.#.#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Double encryption",
+    "area": "THE SIGNAL GARDEN",
+    "hint": "Two keys, two doors. Open the red wing first, then bring the blue key back to the central junction.",
+    "map": [
+      "###########",
+      "#@..#.....#",
+      "#.r.R.*.b.#",
+      "#...#.....#",
+      "##B########",
       "#.........#",
       "#.###.###.#",
       "#.*.....#.#",
@@ -54,6 +144,60 @@
     ]
   },
   {
+    "name": "Line it up",
+    "area": "THE FLOODED WORKS",
+    "hint": "Stand below the crate and push it up into the channel. Reach its other side by walking around, not by pulling.",
+    "map": [
+      "###########",
+      "#....*....#",
+      "#####~#####",
+      "#....C....#",
+      "#.........#",
+      "#@.......E#",
+      "###########",
+      "###########",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Two banks",
+    "area": "THE FLOODED WORKS",
+    "hint": "Each crate fills one water tile. Make a bridge to each bank; you can return across any bridge you build.",
+    "map": [
+      "###########",
+      "#*..#....*#",
+      "##~#####~##",
+      "#.C.....C.#",
+      "#.........#",
+      "#....@....#",
+      "#.........#",
+      "#....E....#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Deep crossing",
+    "area": "THE FLOODED WORKS",
+    "hint": "A two-tile channel needs two crates. Fill the nearest water tile, then push the spare crate along the same route.",
+    "map": [
+      "###########",
+      "#...#######",
+      "#.@C~~.*.E#",
+      "#...#######",
+      "#..C#######",
+      "#...#######",
+      "###########",
+      "###########",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
     "name": "A little depth",
     "area": "THE FLOODED WORKS",
     "hint": "Blue water boots let you walk through water. Equipment stays with you until you leave the level.",
@@ -68,6 +212,42 @@
       "#.*.....#.#",
       "#.#####.#E#",
       "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Island errands",
+    "area": "THE FLOODED WORKS",
+    "hint": "Water boots stay equipped. Cross the channel more than once to collect both circuits, then return home.",
+    "map": [
+      "###########",
+      "#@w.#....*#",
+      "#...~.....#",
+      "#...#.....#",
+      "#####~#####",
+      "#*..~.....#",
+      "#...#.....#",
+      "#E..#.....#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Boots by bridge",
+    "area": "THE FLOODED WORKS",
+    "hint": "Use the crate to reach the water boots. Then leave the bridge behind and explore the deeper channels.",
+    "map": [
+      "###########",
+      "#...#######",
+      "#.@C~w....#",
+      "#...#####~#",
+      "#########~#",
+      "#*..~~~~..#",
+      "#~#######~#",
+      "#~~~~*~~~E#",
+      "###########",
+      "###########",
       "###########"
     ]
   },
@@ -90,6 +270,42 @@
     ]
   },
   {
+    "name": "Brake points",
+    "area": "THE FROZEN ARCHIVE",
+    "hint": "A wall stops a slide, even while you are on ice. At each stop, choose a new direction.",
+    "map": [
+      "###########",
+      "#@..iii####",
+      "######i####",
+      "#*iiii.####",
+      "#.#########",
+      "#.iiii*...#",
+      "#########.#",
+      "#E........#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Side entry",
+    "area": "THE FROZEN ARCHIVE",
+    "hint": "Approach an ice crossing from another side to change where you land. The center circuit can be crossed in either direction.",
+    "map": [
+      "###########",
+      "#@........#",
+      "#.##.####.#",
+      "#.##i####.#",
+      "#..ii*i...#",
+      "#.##i####.#",
+      "#.##.####.#",
+      "#*......E.#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
     "name": "Express delivery",
     "area": "THE FROZEN ARCHIVE",
     "hint": "Conveyors move you in the arrow's direction. Each tile is a turn. Plan where you'll land.",
@@ -104,6 +320,42 @@
       "########.##",
       "#E........#",
       "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Return freight",
+    "area": "THE FROZEN ARCHIVE",
+    "hint": "Arrows choose your direction, not the way you entered. Ride the upper route out and the lower route back.",
+    "map": [
+      "###########",
+      "#@..>>*>v##",
+      "##.#####v##",
+      "##.#####.##",
+      "##.#####*##",
+      "##.#####.##",
+      "##.<<<<<.##",
+      "##.########",
+      "#E........#",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Frozen freight",
+    "area": "THE FROZEN ARCHIVE",
+    "hint": "Ice keeps your heading; an arrow changes it. Read the entire route before stepping onto either.",
+    "map": [
+      "###########",
+      "#@..iii>v##",
+      "########v##",
+      "##.*iiii<##",
+      "##.########",
+      "##v########",
+      "##.>>>>*v##",
+      "########.##",
+      "#E........#",
+      "###########",
       "###########"
     ]
   },
@@ -126,6 +378,42 @@
     ]
   },
   {
+    "name": "Ember errands",
+    "area": "THE EMBER ENGINE",
+    "hint": "Equip heat boots before crossing the ember wall. They last for the whole sector, so the return trip is safe too.",
+    "map": [
+      "###########",
+      "#@f.#....*#",
+      "#...!.....#",
+      "#...#.....#",
+      "#####!#####",
+      "#*..!.....#",
+      "#...#.....#",
+      "#E..#.....#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Mixed forecast",
+    "area": "THE EMBER ENGINE",
+    "hint": "Each pair of boots protects from just one hazard. Find water boots before the channel and heat boots before the embers.",
+    "map": [
+      "###########",
+      "#@w~..*...#",
+      "#########~#",
+      "#f..~~~~..#",
+      "#!#########",
+      "#!!!*.....#",
+      "#########!#",
+      "#E..*!!!!!#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
     "name": "Night watch",
     "area": "THE EMBER ENGINE",
     "hint": "Sentries move one tile whenever you do. They patrol back and forth. Bump into a wall to think, or undo to recover.",
@@ -144,20 +432,38 @@
     ]
   },
   {
-    "name": "Double encryption",
-    "area": "THE SIGNAL GARDEN",
-    "hint": "Two keys, two doors. Open the red wing first, then bring the blue key back to the central junction.",
+    "name": "Passing place",
+    "area": "THE EMBER ENGINE",
+    "hint": "Watch the patrol from the safe upper corridor. Use the side passages to enter behind it, not in front of it.",
     "map": [
       "###########",
-      "#@..#.....#",
-      "#.r.R.*.b.#",
-      "#...#.....#",
-      "##B########",
-      "#.........#",
+      "#@........#",
+      "#.#######.#",
+      "#..M....*.#",
       "#.###.###.#",
-      "#.*.....#.#",
-      "#.#####.#E#",
+      "#...#.#...#",
+      "#.*.#E#...#",
+      "#...#.#...#",
+      "###########",
+      "###########",
+      "###########"
+    ]
+  },
+  {
+    "name": "Watchful cargo",
+    "area": "THE EMBER ENGINE",
+    "hint": "Build the bridge, then time your crossing of the patrol lane. A blocked move does not advance the sentry; a safe step does.",
+    "map": [
+      "###########",
+      "#...#######",
+      "#.@C~.*...#",
+      "#...#####.#",
+      "#########.#",
+      "#*..M.....#",
+      "#.###.###.#",
+      "#...#E#...#",
       "#.........#",
+      "###########",
       "###########"
     ]
   },
@@ -176,6 +482,60 @@
       "#~..M...*.#",
       "#~###.###.#",
       "#........E#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Three-way signal",
+    "area": "THE SIGNAL GARDEN",
+    "hint": "Follow the key chain across three wings. On the way back, every opened door is a shortcut.",
+    "map": [
+      "###########",
+      "#@r.#....*#",
+      "#...R.b...#",
+      "#...#.....#",
+      "##B########",
+      "#...#.....#",
+      "#.g.G..*..#",
+      "#...#.....#",
+      "##.########",
+      "#*.......E#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Supply circuit",
+    "area": "THE SIGNAL GARDEN",
+    "hint": "Bridge the first channel, retrieve the red key, and unlock your equipment. Both pairs of boots are needed beyond the supply room.",
+    "map": [
+      "###########",
+      "#...#######",
+      "#.@C~r....#",
+      "#...#####R#",
+      "#########.#",
+      "#wf.*.....#",
+      "#~#########",
+      "#~~~*!!!!!#",
+      "#########!#",
+      "#E....*!!!#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Last transmission",
+    "area": "THE SIGNAL GARDEN",
+    "hint": "Put it all together: two crates for the deep channel, a key for the supply room, a frozen delivery route, and a final patrol. Undo is your planning tool.",
+    "map": [
+      "###########",
+      "#...#######",
+      "#.@C~~r...#",
+      "#...#####R#",
+      "#..C#####.#",
+      "#...#wf.*.#",
+      "#####~#####",
+      "#*<iii~~~.#",
+      "#v#.#.###!#",
+      "#.M..*!!!E#",
       "###########"
     ]
   }

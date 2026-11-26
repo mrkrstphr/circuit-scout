@@ -116,7 +116,7 @@ Uninstalling usually deletes local game progress.
 - Confirm music/sound output volume is comfortable and disabling sound works.
   (There is no background music, only short synthesized effects.)
 - Verify reduced motion, door letter labels, and readability.
-- Run all ten sectors without script errors or crashes.
+- Run all thirty sectors without script errors or crashes.
 - Check frame pacing, heat, battery use, offline launch, and APK permissions.
 
 ## Privacy

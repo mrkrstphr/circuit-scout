@@ -120,7 +120,16 @@ func _signature(state: Dictionary) -> String:
 
 func _campaign() -> void:
 	var levels: Array = JSON.parse_string(FileAccess.get_file_as_string("res://levels/campaign.json"))
-	check(levels.size() == 10, "Exactly ten original levels")
+	check(levels.size() == 30, "Thirty original levels")
+	# New mechanics follow several sectors of practice, not one-sector tutorials.
+	var introductions = {"r": 3, "b": 5, "C": 7, "w": 11, "i": 14, ">": 17, "f": 20, "M": 23, "g": 26}
+	for symbol in introductions:
+		var first := -1
+		for i in levels.size():
+			if "".join(levels[i].map).contains(symbol):
+				first = i
+				break
+		check(first == introductions[symbol], "Planned first appearance of " + symbol)
 	var solutions: Array = []
 	var start = Time.get_ticks_msec()
 	for index in levels.size():
@@ -128,11 +137,16 @@ func _campaign() -> void:
 		var rows: Array = levels[index].map
 		var starts := 0
 		var exits := 0
+		var circuits := 0
 		for row in rows:
 			starts += row.count("@")
 			exits += row.count("E")
+			circuits += row.count("*")
+			for tile in row:
+				check(tile in "#.@*ECMrbgRBG~!wfi><^v", "Level %d valid tile" % (index + 1))
 			check(row.length() == p.width, "Level %d rectangular" % (index + 1))
 		check(starts == 1 and exits == 1, "Level %d has one start and exit" % (index + 1))
+		check(circuits > 0, "Level %d has circuits" % (index + 1))
 		var queue: Array = [{"state": p.state.duplicate(true), "route": ""}]
 		var visited = {_signature(p.state): true}
 		var cursor := 0

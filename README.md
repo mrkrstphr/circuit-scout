@@ -8,7 +8,7 @@ branding, original levels, and original reusable pixel art.
 
 ![Gameplay](docs/gameplay.png)
 
-**Play in your browser:** https://mrkrstphr.github.io/circuit-scout/ (works on
+**Play in your browser:** [Circuit Scout](https://mrkrstphr.github.io/circuit-scout/) (works on
 phones with touch; nothing to install). The web build is exported with the
 `Web` preset to `build/web/` and published on the `gh-pages` branch.
 
@@ -28,7 +28,7 @@ godot --path /absolute/path/to/circuit-scout
 
 ## What's included
 
-- Ten hand-built, solvable sectors across five themed areas.
+- Thirty hand-built, solvable sectors across five themed areas.
 - Collect every circuit, then find the exit portal.
 - Three colors of single-use keys and matching labeled doors.
 - Pushable crates that turn water into bridges.
@@ -43,6 +43,28 @@ godot --path /absolute/path/to/circuit-scout
 This is a polished starter campaign, not a feature-complete recreation of Chip's
 Challenge. It deliberately omits its proprietary art, characters, and levels,
 as well as advanced mechanics such as teleporters, cloning machines, and switches.
+
+## Campaign progression
+
+Each mechanic gets a focused run of practice before the next arrives. Later
+sectors revisit familiar tools in combinations rather than adding new rules.
+
+| Sectors | Focus |
+|---|---|
+| 1–3 | Movement, collecting circuits, planning a return route |
+| 4–7 | Single-use red keys, returning to doors, blue keys, key chains |
+| 8–11 | Pushing crates, lining up bridges, two banks, deep channels |
+| 12–14 | Water boots, repeat crossings, bridging to equipment |
+| 15–17 | Ice, wall stops, approaching from another direction |
+| 18–20 | Conveyors, return routes, ice/conveyor combinations |
+| 21–23 | Heat boots, repeat crossings, matching both boots to hazards |
+| 24–26 | Sentry timing, passing places, delivering crates near patrols |
+| 27–30 | Combined expeditions, three-color locks, equipment chains, final patrol |
+
+The original ten maps remain in the campaign. Existing saves automatically
+move scores and the current sector to their new positions, retaining settings
+and access to previously reached content. Inserted practice sectors remain
+available to revisit, but are not falsely marked complete.
 
 ## Controls
 
@@ -60,7 +82,8 @@ Blocked moves do not advance the world. You cannot pass through a sentry even
 if it would move away on that turn. Slides and conveyor chains are one undoable
 manual action. Up to 200 actions are remembered within a level.
 
-Progress saves when a sector is completed. Closing the app mid-sector restarts
+Progress saves when a sector is completed. In the browser it is kept in the
+site's local storage (IndexedDB), so it survives reloads but not clearing site data. Closing the app mid-sector restarts
 that sector next time; it does not restore an unfinished board or undo history.
 Pausing/backgrounding the running app preserves the board.
 
@@ -99,7 +122,7 @@ python3 tools/check.py --godot /absolute/path/to/godot
 
 - Rules tests assert keys, doors, hazards, both kinds of boots, patrol collisions,
   crates, ice, conveyors, and undo behavior.
-- A breadth-first search solves all ten levels, writing routes to
+- A breadth-first search solves all thirty levels, writing routes to
   `tests/solutions.json`. Those routes minimize manual actions, not necessarily
   the displayed tile-step score.
 - Rendered integration tests instantiate `main.tscn`, inject real mouse, key,
@@ -111,6 +134,8 @@ python3 tools/check.py --godot /absolute/path/to/godot
 - UI tests refresh screenshots under `docs/` and temporarily back up/restore
   an existing game save. Do not run them concurrently with the game.
 - The checker fails on script/runtime errors even if Godot exits with code zero.
+- Tests guard mechanic introduction order and migration of all legacy resume
+  points, including a real old-save load, Continue, save, and reload.
 
 ## Project layout
 
@@ -120,17 +145,19 @@ main.tscn                Main scene
 scripts/puzzle.gd        Pure deterministic rules and undo snapshots
 scripts/main.gd          UI, touch/keyboard input, audio, progression, settings
 scripts/board.gd         Nearest-filtered tile renderer and movement tween
-levels/campaign.json     Ten original level maps and hints
+levels/campaign.json     Thirty original level maps and hints
 assets/                  Original CC0 art
 tools/make_art.py        Rebuild the tile atlas without dependencies
 tools/check.py           Import, rules, solver, and optional rendered UI checks
 tests/                   Rules, UI tests, and generated solution routes
-export_presets.cfg       Android APK export configuration
+export_presets.cfg       Android APK and browser export configuration
 ```
 
 To add a level, append a rectangular map with one `@` and one `E` to the
-campaign JSON. The current UI is intentionally labeled for ten sectors; update
-those labels if expanding the campaign. Run the tests after any map change.
+campaign JSON. Sector counts in the UI follow the campaign length. Update the
+campaign count and introduction-order assertions in the tests when expanding it.
+Keep the legacy save mapping stable if reordering levels. Run the tests after
+any map change.
 
 | Symbol | Tile |
 |---|---|

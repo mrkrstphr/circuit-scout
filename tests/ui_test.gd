@@ -149,7 +149,7 @@ func _run() -> void:
 	await click("Reduced motion")
 	check(app.progress.reduced_motion and app.board.reduced_motion, "Reduced motion setting applies")
 	await click("Done")
-	app.start_level(4)
+	app.start_level(14)
 	await frames()
 	app.puzzle.state.player = Vector2i(3, 2)
 	app.board.refresh(false)
@@ -176,18 +176,18 @@ func _run() -> void:
 				steps += 1
 		check(app.puzzle.state.status == "won", "Campaign UI replay wins sector %d" % (i + 1))
 		check(is_instance_valid(app.overlay), "Win sheet opens sector %d" % (i + 1))
-		if i == 9:
+		if i == app.campaign.size() - 1:
 			await screenshot("complete")
-	check(app.progress.best.size() == 10 and app.progress.unlocked == 9, "Completion unlocks and records all sectors")
+	check(app.progress.best.size() == app.campaign.size() and app.progress.unlocked == app.campaign.size() - 1, "Completion unlocks and records all sectors")
 	var expected_best: Dictionary = app.progress.best.duplicate()
 	app.queue_free()
 	await frames()
 	app = MainScene.instantiate()
 	root.add_child(app)
 	await frames()
-	check(app.progress.best == expected_best and app.progress.unlocked == 9, "Progress survives a new game instance")
+	check(app.progress.best == expected_best and app.progress.unlocked == app.campaign.size() - 1, "Progress survives a new game instance")
 	check(app.progress.reduced_motion, "Settings survive a new game instance")
-	app.start_level(2)
+	app.start_level(7)
 	await frames()
 	app._move(Vector2i.RIGHT)
 	await frames()
@@ -220,8 +220,48 @@ func _run() -> void:
 	app.home()
 	await frames()
 	await click("Choose sector")
-	check(find_button(app, "10  Bring it home  /  %d steps" % expected_best["9"]) != null, "Level picker displays saved score")
+	check(find_button(app, "30  Last transmission  /  %d steps" % expected_best["29"]) != null, "Level picker displays saved score")
 	await screenshot("sectors")
+	# All old resume points and scores must keep their original level identity.
+	var legacy_map = [1, 3, 7, 11, 14, 17, 20, 23, 6, 26]
+	for unlocked in 10:
+		for current in unlocked + 1:
+			var legacy = {"unlocked": unlocked, "current": current, "best": {}, "sound": false, "reduced_motion": true}
+			var furthest := 0
+			for i in unlocked + 1:
+				furthest = maxi(furthest, legacy_map[i])
+				if i < unlocked:
+					legacy.best[str(i)] = 100 + i
+			var migrated: Dictionary = app._migrate_progress(legacy)
+			check(migrated.current == legacy_map[current] and migrated.unlocked == furthest, "Legacy resume and unlocks %d/%d" % [current, unlocked])
+			check(migrated.best.size() == unlocked, "Legacy completion count preserved")
+			for i in unlocked:
+				check(migrated.best[str(legacy_map[i])] == 100 + i, "Legacy best score follows original sector")
+			check(app._migrate_progress(migrated) == migrated, "Migration is idempotent")
+	var legacy_best := {}
+	for i in 10:
+		legacy_best[str(i)] = 100 + i
+	var legacy_file = FileAccess.open(save_path, FileAccess.WRITE)
+	legacy_file.store_string(JSON.stringify({"unlocked": 9, "current": 8, "best": legacy_best, "sound": false, "reduced_motion": true}))
+	legacy_file.close()
+	app.queue_free()
+	await frames()
+	app = MainScene.instantiate()
+	root.add_child(app)
+	await frames()
+	check(app.progress.current == 6 and app.progress.unlocked == 26 and app.progress.best.size() == 10, "Actual legacy save loads at the correct sector")
+	check(not app.progress.sound and app.progress.reduced_motion, "Legacy settings preserved")
+	await click("Continue expedition  >")
+	check(app.campaign[app.level_index].name == "Double encryption", "Continue resumes original sector after migration")
+	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(save_path))
+	check(saved.campaign_version == 2, "Migrated save persists campaign version")
+	var migrated_best: Dictionary = app.progress.best.duplicate()
+	app.queue_free()
+	await frames()
+	app = MainScene.instantiate()
+	root.add_child(app)
+	await frames()
+	check(app.progress.current == 6 and app.progress.best == migrated_best, "Reload does not migrate expanded progress twice")
 	app.queue_free()
 	await frames()
 	if had_save:

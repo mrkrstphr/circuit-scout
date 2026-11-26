@@ -6,7 +6,7 @@ config/name="Circuit Scout"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://assets/icon.svg"
-config/description="A pocket-sized expedition through ten hand-built circuit puzzles."
+config/description="A pocket-sized expedition through thirty hand-built circuit puzzles."
 
 [display]
 window/size/viewport_width=480

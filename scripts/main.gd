@@ -3,13 +3,15 @@ extends Control
 const Puzzle = preload("res://scripts/puzzle.gd")
 const Board = preload("res://scripts/board.gd")
 const SAVE_PATH = "user://progress.json"
+# Original ten sectors, mapped into the expanded campaign (zero-based).
+const LEGACY_SECTORS = [1, 3, 7, 11, 14, 17, 20, 23, 6, 26]
 const MINT = Color("#99edc9")
 const INK = Color("#0c1522")
 const MUTED = Color("#91a9b5")
 var campaign: Array
 var puzzle = Puzzle.new()
 var level_index := 0
-var progress := {"unlocked": 0, "current": 0, "best": {}, "sound": true, "reduced_motion": false}
+var progress := {"campaign_version": 2, "unlocked": 0, "current": 0, "best": {}, "sound": true, "reduced_motion": false}
 var root: MarginContainer
 var content: VBoxContainer
 var board: Control
@@ -179,7 +181,7 @@ func home() -> void:
 	var title = _label("CIRCUIT SCOUT", 38)
 	content.add_child(title)
 	content.add_child(_wrapped("Small steps. Clever escapes.", 18, MUTED))
-	var badge = _label("10 ORIGINAL SECTORS   /   NO ADS   /   OFFLINE", 11, MINT)
+	var badge = _label("%d ORIGINAL SECTORS   /   NO ADS   /   OFFLINE" % campaign.size(), 11, MINT)
 	content.add_child(badge)
 	puzzle.load_level(campaign[0])
 	board = Board.new()
@@ -192,7 +194,7 @@ func home() -> void:
 	content.add_child(_wrapped("A little explorer. A lost signal. Collect every circuit and find your way home.", 16))
 	_spacer(content, false, 2)
 	var completed: int = progress.best.size()
-	content.add_child(_label("%02d / 10 SECTORS RESTORED" % completed, 12, MINT))
+	content.add_child(_label("%02d / %02d SECTORS RESTORED" % [completed, campaign.size()], 12, MINT))
 	content.add_child(_primary("Continue expedition  >" if completed > 0 else "Start expedition  >", func(): start_level(progress.current)))
 	var row = _row()
 	content.add_child(row)
@@ -225,7 +227,7 @@ func start_level(index: int) -> void:
 	heading.add_theme_constant_override("separation", 0)
 	nav.add_child(heading)
 	heading.add_child(_label("CIRCUIT SCOUT", 12, MINT))
-	heading.add_child(_label("SECTOR %02d / 10" % (level_index + 1), 11, MUTED))
+	heading.add_child(_label("SECTOR %02d / %02d" % [level_index + 1, campaign.size()], 11, MUTED))
 	nav.add_child(_button("?", _hint, 44))
 	content.add_child(_label(campaign[level_index].name, 27))
 	content.add_child(_label(campaign[level_index].area, 10, MUTED))
@@ -517,7 +519,7 @@ func _complete(record: bool = true) -> void:
 		_save_progress()
 		_tone(1174)
 	var final_sector = level_index == campaign.size() - 1
-	var body = _modal("Signal restored!" if final_sector else "Sector restored.", "All ten sectors are back online. Thanks for exploring!" if final_sector else "One more little corner of the world is glowing again.")
+	var body = _modal("Signal restored!" if final_sector else "Sector restored.", "All %d sectors are back online. Thanks for exploring!" % campaign.size() if final_sector else "One more little corner of the world is glowing again.")
 	body.add_child(_label("%03d STEPS  /  BEST %03d" % [puzzle.state.moves, int(progress.best.get(str(level_index), puzzle.state.moves))], 16, MINT))
 	if not final_sector:
 		body.add_child(_primary("Next sector  >", func(): start_level(level_index + 1)))
@@ -604,6 +606,7 @@ func _load_progress() -> void:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if not parsed is Dictionary:
 		return
+	parsed = _migrate_progress(parsed)
 	if parsed.get("unlocked") is float or parsed.get("unlocked") is int:
 		progress.unlocked = clampi(int(parsed.unlocked), 0, campaign.size() - 1)
 	if parsed.get("current") is float or parsed.get("current") is int:
@@ -617,13 +620,42 @@ func _load_progress() -> void:
 		if parsed.get(key) is bool:
 			progress[key] = parsed[key]
 
+func _migrate_progress(parsed: Dictionary) -> Dictionary:
+	if parsed.get("campaign_version", 1) != 1:
+		return parsed
+	var migrated = parsed.duplicate(true)
+	var old_unlocked = parsed.get("unlocked", 0)
+	if not (old_unlocked is float or old_unlocked is int):
+		old_unlocked = 0
+	old_unlocked = clampi(int(old_unlocked), 0, LEGACY_SECTORS.size() - 1)
+	var unlocked := 0
+	for i in int(old_unlocked) + 1:
+		unlocked = maxi(unlocked, LEGACY_SECTORS[i])
+	var old_current = parsed.get("current", 0)
+	if not (old_current is float or old_current is int):
+		old_current = 0
+	old_current = clampi(int(old_current), 0, int(old_unlocked))
+	migrated.unlocked = unlocked
+	migrated.current = LEGACY_SECTORS[int(old_current)]
+	migrated.best = {}
+	if parsed.get("best") is Dictionary:
+		for i in LEGACY_SECTORS.size():
+			if parsed.best.has(str(i)):
+				migrated.best[str(LEGACY_SECTORS[i])] = parsed.best[str(i)]
+	migrated.campaign_version = 2
+	return migrated
+
 func _save_progress() -> void:
-	var file = FileAccess.open("user://progress.tmp", FileAccess.WRITE)
+	# Web builds persist to IndexedDB only for files closed after writing; a rename is never synced.
+	var web := OS.has_feature("web")
+	var file = FileAccess.open(SAVE_PATH if web else "user://progress.tmp", FileAccess.WRITE)
 	if file == null:
 		push_warning("Could not save progress.")
 		return
 	file.store_string(JSON.stringify(progress))
 	file.close()
+	if web:
+		return
 	var result = DirAccess.rename_absolute("user://progress.tmp", SAVE_PATH)
 	if result != OK:
 		push_warning("Could not replace the progress save.")

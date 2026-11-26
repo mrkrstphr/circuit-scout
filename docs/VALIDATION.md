@@ -14,15 +14,20 @@ Results:
 
 ```text
 Godot project import: passed
-Sector 01–10: SOLVED
-RULES: 181 checks, 0 failures
-NATIVE UI: 95 checks, 0 failures
+Sector 01–30: SOLVED
+RULES: 4110 checks, 0 failures
+NATIVE UI: 636 checks, 0 failures
 All requested checks passed.
 ```
 
-The campaign solver found routes for all ten sectors. Rendered integration
+The campaign solver found routes for all thirty sectors. Rendered integration
 tests replayed them through the main game's movement handler and observed
-all ten victory sheets.
+all thirty victory sheets. Legacy ten-sector saves migrate to the matching
+sectors of the expanded campaign.
+
+Browser build: in headless Chrome at Pixel 7 size, sector 1 was completed
+with touch input on the D-pad; the save reached IndexedDB and the home screen
+showed 01 / 30 restored after a page reload.
 
 Other tested behavior includes touch swipes, touch D-pad taps, held/released
 directions, keyboard input after clicking buttons, pause, hints, restart
