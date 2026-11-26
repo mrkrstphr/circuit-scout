@@ -1,0 +1,182 @@
+[
+  {
+    "name": "First spark",
+    "area": "THE OVERGROWN TERMINAL",
+    "hint": "Collect the golden circuits, then step into the green portal. Swipe or use the direction pad.",
+    "map": [
+      "###########",
+      "#@..#.....#",
+      "#...#..*..#",
+      "#.*.#.....#",
+      "#...###.###",
+      "#.........#",
+      "###.###...#",
+      "#.....#.*.#",
+      "#..E..#...#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Lock & logic",
+    "area": "THE OVERGROWN TERMINAL",
+    "hint": "Pick up the red key to open the matching door. Keys are used once. Letters and shapes identify their colors.",
+    "map": [
+      "###########",
+      "#@..#.....#",
+      "#.r.#..*..#",
+      "#...R.....#",
+      "#####.#####",
+      "#.........#",
+      "#.###.###.#",
+      "#.*.....#.#",
+      "#.#####.#E#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Bridge builder",
+    "area": "THE FLOODED WORKS",
+    "hint": "Push a wooden crate into water to make a bridge. You can push, but never pull. Undo is always free.",
+    "map": [
+      "###########",
+      "#...#######",
+      "#.@C~..*..#",
+      "#...#####.#",
+      "#########.#",
+      "#.........#",
+      "#.#######.#",
+      "#.*.....#.#",
+      "#.#####.#E#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "A little depth",
+    "area": "THE FLOODED WORKS",
+    "hint": "Blue water boots let you walk through water. Equipment stays with you until you leave the level.",
+    "map": [
+      "###########",
+      "#@..#.....#",
+      "#.w.#..*..#",
+      "#...~.....#",
+      "#####~#####",
+      "#...~~~...#",
+      "#.###~###.#",
+      "#.*.....#.#",
+      "#.#####.#E#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Cold storage",
+    "area": "THE FROZEN ARCHIVE",
+    "hint": "Ice carries you straight until dry ground or a wall. A whole slide can be undone with one tap.",
+    "map": [
+      "###########",
+      "#@..#######",
+      "#...iii*..#",
+      "#########.#",
+      "#..*iiii..#",
+      "#.#########",
+      "#..iiii*..#",
+      "#########.#",
+      "#E........#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Express delivery",
+    "area": "THE FROZEN ARCHIVE",
+    "hint": "Conveyors move you in the arrow's direction. Each tile is a turn. Plan where you'll land.",
+    "map": [
+      "###########",
+      "#@..#######",
+      "#...>>>*v##",
+      "########v##",
+      "##.*<<<<.##",
+      "##v########",
+      "##.>>>>*v##",
+      "########.##",
+      "#E........#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Warm welcome",
+    "area": "THE EMBER ENGINE",
+    "hint": "Orange heat boots protect you from embers. They won't protect you from water or sentries.",
+    "map": [
+      "###########",
+      "#@..#.....#",
+      "#.f.#..*..#",
+      "#...!..!..#",
+      "#####!#####",
+      "#...!!!...#",
+      "#.###.###.#",
+      "#.*..!..#.#",
+      "#.#####.#E#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Night watch",
+    "area": "THE EMBER ENGINE",
+    "hint": "Sentries move one tile whenever you do. They patrol back and forth. Bump into a wall to think, or undo to recover.",
+    "map": [
+      "###########",
+      "#@........#",
+      "#.#######.#",
+      "#...M...*.#",
+      "###.###.###",
+      "#.........#",
+      "#.###.###.#",
+      "#.*.....#.#",
+      "#.#####.#E#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Double encryption",
+    "area": "THE SIGNAL GARDEN",
+    "hint": "Two keys, two doors. Open the red wing first, then bring the blue key back to the central junction.",
+    "map": [
+      "###########",
+      "#@..#.....#",
+      "#.r.R.*.b.#",
+      "#...#.....#",
+      "##B########",
+      "#.........#",
+      "#.###.###.#",
+      "#.*.....#.#",
+      "#.#####.#E#",
+      "#.........#",
+      "###########"
+    ]
+  },
+  {
+    "name": "Bring it home",
+    "area": "THE SIGNAL GARDEN",
+    "hint": "One last expedition. Bridge the channel, find the green key and water boots, then restore the final signal.",
+    "map": [
+      "###########",
+      "#...#######",
+      "#.@C~.g.*.#",
+      "#...#####G#",
+      "#########.#",
+      "#w..*iii..#",
+      "#~#########",
+      "#~..M...*.#",
+      "#~###.###.#",
+      "#........E#",
+      "###########"
+    ]
+  }
+]
